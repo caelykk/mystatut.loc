@@ -1,0 +1,262 @@
+.auth
+{
+  &__wrapper
+  {
+    //position: fixed;
+    max-width: 480px;
+    //margin: 30px 15px;
+    padding: 30px 50px 23px;
+    background: var(--c1);
+    border-radius: 10px;
+  }
+
+  &__content
+  {
+    &:after
+    {
+      content: '';
+      width: 100%;
+      height: 1px;
+      border-bottom: 1px solid var(--c6);
+      opacity: .15;
+      display: block;
+      margin-top: 29px;
+      margin-bottom: 22px;
+    }
+  }
+
+  &__title
+  {
+    line-height: 25px;
+    font-size: 20px;
+    //margin-bottom: 20px;
+  }
+
+  &__subtitle
+  {
+    line-height: 20px;
+    opacity: .8;
+    margin-bottom: 15px;
+    margin-top: 20px;
+  }
+
+  &__link
+  {
+    color: #1565C0;
+    font-weight: 500;
+    opacity: 1;
+    &:hover
+    {
+      text-decoration: underline;
+    }
+  }
+
+  &__socserv
+  {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+    margin-top: 20px;
+
+    &-list
+    {
+      padding: 0;
+      margin: 0;
+      display: flex;
+      gap: 10px;
+
+      &--item
+      {
+        position: relative;
+        width: 30px;
+        height: 30px;
+        border-radius: 5px;
+      }
+    }
+
+    &-icon
+    {
+      position: absolute;
+      left: 0;
+    }
+
+  }
+
+  &__form
+  {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    //position: relative;
+
+
+
+    &-item
+    {
+
+
+      //flex-direction: column;
+
+      &--name,
+      &--lastName,
+      &--email,
+      &--phone,
+      &--password
+      {
+        position: relative;
+      }
+      &--email
+      {
+        width: 100%;
+      }
+
+      &:first-child
+      {
+        display: flex;
+        gap: 10px;
+      }
+
+      &:last-child
+      {
+        //margin-top: 5px;
+        //margin-bottom: 25px;
+
+      }
+
+
+      &--privacy
+      {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+
+      }
+
+
+    }
+
+    &-label
+    {
+      display: flex;
+    }
+
+    &-input
+    {
+      padding: 10px 10px 10px 51px;
+      background-color: rgba(28, 41, 77, .05);
+      border-radius: 5px;
+      border: none;
+      width: 100%;
+      line-height: 20px;
+
+      &::placeholder
+      {
+        opacity: .5;
+      }
+
+      &:focus
+      {
+        outline: 1px solid var(--c13);
+      }
+    }
+
+
+    &-privacy
+    {
+      font-size: 12px;
+      line-height: 18px;
+      &--text
+      {
+        color: var(--c6);
+        opacity: .7;
+      }
+
+      &--link
+      {
+        color: #1565C0;
+        opacity: 1;
+      }
+    }
+
+    &-socserv
+    {
+      &--text
+      {
+        color: var(--c6);
+        opacity: .8;
+      }
+    }
+
+
+    &-submit
+    {
+      width: 100%;
+    }
+
+    &-login
+    {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      margin-top: 5px;
+
+      a
+      {
+        opacity: .5;
+        line-height: 20px;
+      }
+    }
+
+    &-icon
+    {
+      position: absolute;
+      left: 10px;
+      top: 10px;
+      opacity: .3 !important;
+
+      &:last-child:after
+      {
+        content: '';
+        border-right: 1px solid var(--c6);
+        opacity: .15;
+        height: 20px;
+        width: 1px;
+        position: absolute;
+        left: 30px;
+      }
+
+      &.eye-icon
+      {
+        left: initial;
+        right: 10px;
+      }
+    }
+
+
+  }
+
+  &__reg
+  {
+    font-size: 14px;
+    line-height: 20px;
+
+    &-link
+    {
+      color: var(--c13);
+      font-weight: 500;
+    }
+  }
+
+  &__reg-for-ur
+  {
+    font-size: 14px;
+    line-height: 20px;
+  }
+}
+
+.reg-btn
+{
+  //margin-bottom: 25px;
+}

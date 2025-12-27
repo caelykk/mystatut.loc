@@ -1,0 +1,29 @@
+.calendar
+{
+
+  display: flex;
+  align-items: center;
+  //justify-content: space-between;
+  gap: 10px;
+
+  select
+  {
+    border: none;
+    outline: 1px solid #dfe2e4;
+    outline-offset: -1px;
+    padding: 15px;
+    background: var(--c1);
+    border-radius: 5px;
+    line-height: 20px;
+    color: var(--c6);
+    width: 120px;
+  }
+
+  &__month
+  {
+    select
+    {
+      width: 160px;
+    }
+  }
+}

@@ -1,0 +1,15 @@
+.idea
+
+local_db
+
+public/assets/css/*.css.map
+public/assets/css/*.css
+public/assets/css/*.min.css
+public/assets/fonts/Roboto/*.min.css
+public/assets/fonts/Roboto/*.css
+public/assets/fonts/Roboto/*.css.map
+
+
+public/assets/js/*.min.js
+
+

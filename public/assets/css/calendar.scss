@@ -1,0 +1,245 @@
+.calendar
+{
+  height: max-content;
+  width: max-content;
+  background-color: var(--c1);
+  -webkit-box-shadow: 0 0 10px 6px rgba(34, 60, 80, 0.2);
+  -moz-box-shadow: 0 0 10px 6px rgba(34, 60, 80, 0.2);
+  box-shadow: 0 0 10px 6px rgba(34, 60, 80, 0.2);
+  border-radius: 30px;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+
+  &__header
+  {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 25px;
+    font-weight: 600;
+    padding: 10px;
+
+    &-month-picker
+    {
+      padding: 5px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+
+      &:hover
+      {
+        background-color: red;
+      }
+    }
+
+    &-year-picker
+    {
+      display: flex;
+      align-items: center;
+    }
+
+    &-year-change
+    {
+      height: 40px;
+      width: 40px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      margin: 0 10px;
+      cursor: pointer;
+
+      &:hover
+      {
+        background-color: red;
+      }
+    }
+  }
+
+  &__body
+  {
+    padding: 10px;
+
+    &-week-day
+    {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      font-weight: 600;
+      height: 40px;
+
+      div
+      {
+        display: grid;
+        place-items: center;
+      }
+
+    }
+
+    &-days
+    {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 2px;
+
+      div
+      {
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 5px;
+        position: relative;
+        cursor: pointer;
+        animation: to_top .4s forwards;
+
+        &:hover
+        {
+          span:nth-child(1),
+          span:nth-child(3)
+          {
+            height: 100%;
+          }
+          span:nth-child(2),
+          span:nth-child(4)
+          {
+            width: 100%;
+          }
+
+          span:nth-child(2)
+          {
+            transition-delay: .2s;
+          }
+          span:nth-child(3)
+          {
+            transition-delay: .4s;
+          }
+          span:nth-child(4)
+          {
+            transition-delay: .6s;
+          }
+        }
+
+        &:hover span
+        {
+          transition: width .1s ease-in-out, height .2s ease-in-out;
+        }
+
+        span
+        {
+          position: absolute;
+
+          &:nth-child(1),
+          &:nth-child(3)
+          {
+            width: 2px;
+            height: 0;
+            background-color: red;
+          }
+
+          &:nth-child(1)
+          {
+            bottom: 0;
+            left: 0;
+          }
+
+          &:nth-child(3)
+          {
+            top: 0;
+            right: 0;
+          }
+
+          &:nth-child(2),
+          &:nth-child(4)
+          {
+            width: 0;
+            height: 2px;
+            background-color: red;
+          }
+
+          &:nth-child(2)
+          {
+            top: 0;
+            left: 0;
+          }
+
+          &:nth-child(4)
+          {
+            bottom: 0;
+            right: 0;
+          }
+        }
+
+        &.curr-day
+        {
+          background-color: red;
+          border-radius: 50%;
+          span
+          {
+            display: none;
+          }
+        }
+
+      }
+    }
+  }
+
+
+  &__month-list
+  {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background-color: #959EA4;
+    padding: 20px;
+    color: white;
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: 5px;
+    transform: scale(1.5);
+    visibility: hidden;
+    pointer-events: none;
+
+    &.show
+    {
+      transform: scale(1);
+      visibility: visible;
+      pointer-events: visible;
+      transition: all .4s ease-in-out;
+
+    }
+
+    &>div
+    {
+      display: grid;
+      place-items: center;
+
+      &>div
+      {
+        width: 100%;
+        padding: 5px 20px;
+        border-radius: 10px;
+        text-align: center;
+        cursor: pointer;
+        &:hover
+        {
+          background-color: red;
+        }
+      }
+    }
+  }
+
+}
+
+@keyframes to_top {
+  0% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
